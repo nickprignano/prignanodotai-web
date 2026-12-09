@@ -19,7 +19,10 @@
   ],
   "kv_namespaces": [
     // No id needed: wrangler creates the namespace on first deploy.
-    { "binding": "NEXT_INC_CACHE_KV" }
+    { "binding": "NEXT_INC_CACHE_KV" },
+    // Blog comments waiting for Nick and the ones he approved
+    // (lib/moderation.ts). Also created on first deploy.
+    { "binding": "COMMENTS" }
   ],
   "vars": {
     "GITHUB_USERNAME": "nickprignano",
