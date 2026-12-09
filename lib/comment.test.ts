@@ -71,3 +71,13 @@ test("an unsure verdict is flagged in the subject", () => {
   const d = decide({ hard: [], soft: [] }, { verdict: "unsure", reason: "" });
   assert.match(buildCommentEmail(comment(), d, { date: new Date() }).subject, /^\[Check\] /);
 });
+
+test("with moderation links, the email leads with them and keeps the JSON fallback", () => {
+  const d = decide({ hard: [], soft: [] }, { verdict: "legit", reason: "" });
+  const links = { approve: "https://prignano.ai/a", reply: "https://prignano.ai/r", reject: "https://prignano.ai/x" };
+  const { text } = buildCommentEmail(comment(), d, { date: new Date("2026-12-09T12:00:00Z"), links });
+  assert.ok(text.indexOf("Approve: https://prignano.ai/a") < text.indexOf("--"));
+  assert.match(text, /Reply publicly: https:\/\/prignano\.ai\/r/);
+  assert.match(text, /Reject: https:\/\/prignano\.ai\/x/);
+  assert.deepEqual(JSON.parse(text.slice(text.lastIndexOf("{"))).name, "Ada Lovelace");
+});

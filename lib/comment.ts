@@ -2,8 +2,9 @@
 // comment form posts here (app/api/comment/route.ts) and reuses the contact
 // form's screening: the same junk rules and the same decide() step, with an AI
 // prompt written for comments. Nothing is published automatically: Nick gets
-// each comment by email and publishes the ones he wants by adding them to the
-// blog repo. No Cloudflare imports here, so the tests run under plain Node.
+// each comment by email and publishes the ones he wants with the links in it
+// (lib/moderation.ts), or by adding them to the blog repo. No Cloudflare
+// imports here, so the tests run under plain Node.
 
 import { EMAIL, checkRules, multiLine, oneLine, type ContactMessage, type Decision, type RuleResult } from "./contact.ts";
 
@@ -85,14 +86,29 @@ export function publishEntry(c: BlogComment, date: Date) {
   return { name: c.name, date: date.toISOString().slice(0, 10), comment: c.comment };
 }
 
-/** The email Nick receives. Replying goes to the commenter when they left an address. */
-export function buildCommentEmail(c: BlogComment, d: Decision, meta: { country?: string; date: Date }) {
+export type ModerationLinks = { approve: string; reply: string; reject: string };
+
+/**
+ * The email Nick receives. Replying goes to the commenter when they left an
+ * address. With links, he can publish or reject it from the email; the JSON
+ * entry stays as a fallback for when the links don't work.
+ */
+export function buildCommentEmail(c: BlogComment, d: Decision, meta: { country?: string; date: Date; links?: ModerationLinks }) {
   const label = c.title || c.post;
   const subject = `${d.flag ? "[Check] " : ""}Comment on "${label}" from ${c.name}`.slice(0, 160);
   const entry = JSON.stringify(publishEntry(c, meta.date), null, 2);
   const text = [
     c.comment,
     "",
+    ...(meta.links
+      ? [
+          `Approve: ${meta.links.approve}`,
+          `Reply publicly: ${meta.links.reply}`,
+          `Reject: ${meta.links.reject}`,
+          "Each link opens a page where you confirm. They work once and expire in 30 days.",
+          "",
+        ]
+      : []),
     "--",
     `From: ${c.name}${c.email ? ` <${c.email}>` : " (no email given)"}`,
     `Post: ${BLOG}/posts/${c.post}/`,
@@ -100,7 +116,7 @@ export function buildCommentEmail(c: BlogComment, d: Decision, meta: { country?:
     `Screening: ${d.reasons.join("; ")}`,
     c.email ? "Reply to answer the commenter privately." : "No email was given, so a reply here goes nowhere.",
     "",
-    "Not published. To show it on the post, add this to the \"comments\" list in",
+    meta.links ? "Not published. If the links don't work, you can instead add this to the \"comments\" list in" : "Not published. To show it on the post, add this to the \"comments\" list in",
     `src/content/comments/${c.post}.json in the blog repo (add "reply" to answer publicly):`,
     "",
     entry,

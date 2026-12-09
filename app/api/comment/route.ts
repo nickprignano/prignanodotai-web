@@ -2,13 +2,15 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { MIN_FILL_MS, decide } from "@/lib/contact";
 import { BLOG, buildCommentEmail, checkCommentRules, commentAiPrompt, parseComment } from "@/lib/comment";
 import { askAi, verifyTurnstile, type AiBinding } from "@/lib/screening";
+import { PENDING_DAYS, asPublishedList, moderationLinks, newModerationId, pendingFrom, type KV } from "@/lib/moderation";
 
 // Receives the comment form on blog.prignano.ai posts. The blog is a static
 // site, so it posts here and uses the contact form's bindings and checks
 // (Turnstile, rate limit, junk rules, Workers AI). A comment that passes is
-// emailed to Nick and is not published anywhere: he publishes the ones he
-// wants by adding them to the blog repo. Junk gets the same "sent" answer and
-// is only logged.
+// emailed to Nick and is not published anywhere: the email has links to
+// approve, reply or reject it (app/api/comment/moderate), and GET here lists
+// the approved ones for the blog. Junk gets the same "sent" answer and is only
+// logged.
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,7 @@ type CommentEnv = {
   CONTACT_RATE_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO?: string;
+  COMMENTS?: KV;
 };
 
 const FROM = { name: "blog.prignano.ai comments", email: "contact-form@prignano.ai" };
@@ -27,6 +30,15 @@ const headers = { "Cache-Control": "no-store", "Access-Control-Allow-Origin": BL
 const json = (body: object, status = 200) => Response.json(body, { status, headers });
 const sent = () => json({ ok: true });
 const fail = (error: string, status = 400) => json({ ok: false, error }, status);
+
+// The comments Nick approved for a post, for the blog to show under it.
+export async function GET(request: Request) {
+  const env = getCloudflareContext().env as unknown as CommentEnv;
+  const post = new URL(request.url).searchParams.get("post") ?? "";
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post) || post.length > 100) return fail("Unknown post.");
+  const comments = env.COMMENTS ? asPublishedList(await env.COMMENTS.get(`published:${post}`, "json")) : [];
+  return Response.json({ comments }, { headers: { ...headers, "Cache-Control": "public, max-age=60" } });
+}
 
 export async function POST(request: Request) {
   const env = getCloudflareContext().env as unknown as CommentEnv;
@@ -72,7 +84,19 @@ export async function POST(request: Request) {
   }
 
   const cf = (request as Request & { cf?: { country?: string } }).cf;
-  const { subject, text } = buildCommentEmail(c, decision, { country: cf?.country, date: new Date() });
+  const date = new Date();
+  // Keep it for the moderation links. If that fails, the email still has the JSON entry.
+  let links;
+  if (env.COMMENTS) {
+    const id = newModerationId();
+    try {
+      await env.COMMENTS.put(`pending:${id}`, JSON.stringify(pendingFrom(c, date)), { expirationTtl: PENDING_DAYS * 86400 });
+      links = moderationLinks(id, new URL(request.url).origin);
+    } catch (e) {
+      console.error("comment: storing failed", e instanceof Error ? e.message : e);
+    }
+  }
+  const { subject, text } = buildCommentEmail(c, decision, { country: cf?.country, date, links });
   try {
     await env.SEND_EMAIL.send({
       from: FROM,
