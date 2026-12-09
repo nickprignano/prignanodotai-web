@@ -1,17 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import {
-  AI_MODEL,
-  AI_SCHEMA,
-  MIN_FILL_MS,
-  aiPrompt,
-  buildEmail,
-  checkRules,
-  decide,
-  parseAiVerdict,
-  parseSubmission,
-  type AiVerdict,
-  type ContactMessage,
-} from "@/lib/contact";
+import { MIN_FILL_MS, aiPrompt, buildEmail, checkRules, decide, parseSubmission } from "@/lib/contact";
+import { askAi, verifyTurnstile, type AiBinding } from "@/lib/screening";
 
 // Receives the contact form (app/contact/contact-form.tsx). A message reaches
 // Nick only after Turnstile, the rate limits, the junk rules and the Workers
@@ -24,7 +13,7 @@ export const dynamic = "force-dynamic";
 // Cloudflare dashboard (see README "Contact form").
 type ContactEnv = {
   SEND_EMAIL?: { send(message: object): Promise<unknown> };
-  AI?: { run(model: string, input: object): Promise<unknown> };
+  AI?: AiBinding;
   CONTACT_RATE_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   TURNSTILE_SECRET_KEY?: string;
   CONTACT_TO?: string;
@@ -40,39 +29,6 @@ const fail = (error: string, status = 400) => json({ ok: false, error }, status)
 // "ok". Never used for AI verdicts.
 const RICKROLL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const rickroll = () => json({ ok: true, note: "Never gonna give you up", redirect: RICKROLL });
-
-async function verifyTurnstile(secret: string, token: string, ip: string | null, host: string) {
-  if (!token) return false;
-  const body = new FormData();
-  body.set("secret", secret);
-  body.set("response", token);
-  if (ip) body.set("remoteip", ip);
-  try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-    const out = (await res.json()) as { success?: boolean; hostname?: string; action?: string };
-    // The test keys report "example.com"; real keys report the page's host.
-    const hostOk = !out.hostname || out.hostname === host.split(":")[0] || out.hostname === "example.com";
-    return out.success === true && hostOk && (!out.action || out.action === "contact");
-  } catch {
-    return false;
-  }
-}
-
-async function askAi(ai: ContactEnv["AI"], m: ContactMessage): Promise<AiVerdict | null> {
-  if (!ai) return null;
-  try {
-    const out = await ai.run(AI_MODEL, {
-      messages: aiPrompt(m),
-      response_format: { type: "json_schema", json_schema: AI_SCHEMA },
-      max_tokens: 120,
-      temperature: 0,
-    });
-    return parseAiVerdict(out);
-  } catch (e) {
-    console.warn("contact: AI check failed", e instanceof Error ? e.message : e);
-    return null;
-  }
-}
 
 export async function POST(request: Request) {
   const env = getCloudflareContext().env as unknown as ContactEnv;
@@ -110,7 +66,7 @@ export async function POST(request: Request) {
     return rickroll();
   }
 
-  if (!(await verifyTurnstile(env.TURNSTILE_SECRET_KEY, parsed.turnstileToken, ip, host))) {
+  if (!(await verifyTurnstile(env.TURNSTILE_SECRET_KEY, parsed.turnstileToken, ip, host, "contact"))) {
     return fail("The spam check didn't go through. Please try again.");
   }
 
@@ -122,7 +78,7 @@ export async function POST(request: Request) {
 
   const rules = checkRules(m);
   // Hard rules already decide it, so the AI isn't asked.
-  const ai = rules.hard.length > 0 ? null : await askAi(env.AI, m);
+  const ai = rules.hard.length > 0 ? null : await askAi(env.AI, aiPrompt(m), "contact");
   const decision = decide(rules, ai);
 
   if (!decision.deliver) {
