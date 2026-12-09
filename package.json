@@ -18,7 +18,7 @@
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.6",
     "next": "^16.3.6",
-    "prignano-theme": "https://codeload.github.com/nickprignano/prignano-theme/tar.gz/6f971e6628c7389847897eb6957e6c86a32f7fa8",
+    "prignano-theme": "https://codeload.github.com/nickprignano/prignano-theme/tar.gz/88f6b4e463b3d8216e85cb8759bf8024d207b28c",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
