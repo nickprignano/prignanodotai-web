@@ -124,7 +124,7 @@ The comment form under each blog.prignano.ai post posts here, to `/api/comment` 
 
 Nothing is published automatically. A comment that passes is emailed to Nick with a ready-made entry for `src/content/comments/<post>.json` in the blog repo, without the commenter's email address; adding that entry (with an optional `"reply"`) is what shows it on the post. The commenter's email is optional and only used as the reply-to, so Nick can answer privately. Dropped comments are logged as `"comment":"dropped"`.
 
-The Turnstile widget must allow the hostname `blog.prignano.ai` as well as `prignano.ai` (**Turnstile → the widget → Hostname management**).
+No extra setup: a Turnstile widget's hostname covers its subdomains, so the prignano.ai widget already works on blog.prignano.ai.
 
 ## Checks and the link checker
 
