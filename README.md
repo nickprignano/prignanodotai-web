@@ -118,6 +118,14 @@ Workers AI and the rate limiter need no setup; their bindings are in `wrangler.j
 
 Locally, `.dev.vars.example` has Cloudflare's always-pass Turnstile test keys, and `next dev` shows the form with the test site key. Sending is simulated, and there's no AI check locally, so messages show as `ai:unavailable`.
 
+### Blog comments
+
+The comment form under each blog.prignano.ai post posts here, to `/api/comment` (`app/api/comment/route.ts`), because the blog is a static site with no server code. It uses the same bindings and secrets as the contact form and the same checks: a rate limit, the honeypot and timing traps, Turnstile (action `comment`, issued on blog.prignano.ai), the junk rules, and an AI check with a prompt written for comments (`lib/comment.ts`), where disagreement and blunt criticism count as real. Only blog.prignano.ai pages may post to it.
+
+Nothing is published automatically. A comment that passes is emailed to Nick with a ready-made entry for `src/content/comments/<post>.json` in the blog repo, without the commenter's email address; adding that entry (with an optional `"reply"`) is what shows it on the post. The commenter's email is optional and only used as the reply-to, so Nick can answer privately. Dropped comments are logged as `"comment":"dropped"`.
+
+No extra setup: a Turnstile widget's hostname covers its subdomains, so the prignano.ai widget already works on blog.prignano.ai.
+
 ## Checks and the link checker
 
 - Every PR runs `.github/workflows/check.yml`: typecheck, `npm test`, `npm run check:content` (validates `content/`), and a check that fails only on links in `content/` that are clearly gone (404, 410, a domain that no longer resolves).

@@ -23,11 +23,11 @@ export type ParseResult =
   | { ok: true; value: ContactMessage; honeypot: boolean; elapsedMs: number; turnstileToken: string }
   | { ok: false; error: string };
 
-const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
+export const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 
 /** One line of plain text: no control characters, so nothing can inject email headers. */
-const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
-const multiLine = (s: string) =>
+export const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+export const multiLine = (s: string) =>
   s.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").replace(/\n{4,}/g, "\n\n\n").trim();
 
 /** Validates the posted form. Error messages are shown to the sender as is. */
