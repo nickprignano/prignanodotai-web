@@ -26,7 +26,7 @@
   ],
   "vars": {
     "GITHUB_USERNAME": "nickprignano",
-    "PORTFOLIO_FEATURED": "avd-landing-zone,nerdio-hcl",
+    "PORTFOLIO_FEATURED": "",
     "PORTFOLIO_EXCLUDE": "",
     "PORTFOLIO_INCLUDE_FORKS": "false",
     "PORTFOLIO_LIMIT": "24"
@@ -49,7 +49,7 @@
       // Shows GitHub errors on the page instead of a bare 500 (app/page.tsx).
       "PORTFOLIO_PREVIEW": "true",
       "GITHUB_USERNAME": "nickprignano",
-      "PORTFOLIO_FEATURED": "avd-landing-zone,nerdio-hcl",
+      "PORTFOLIO_FEATURED": "",
       "PORTFOLIO_EXCLUDE": "",
       "PORTFOLIO_INCLUDE_FORKS": "false",
       "PORTFOLIO_LIMIT": "24"

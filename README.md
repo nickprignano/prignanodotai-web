@@ -47,6 +47,7 @@ To show something in the carousel that is neither a repo nor an event (an articl
 | `description` | no | Card text |
 | `badge` | no | Small label above the title, like "Article" |
 | `linkLabel` | no | Button text (default "Visit") |
+| `repo` | no | Code repository URL (`https://…`); adds a "Code" button before the main one, like a repo card. Use it for a repo outside `GITHUB_USERNAME`'s account, such as one in an organization |
 | `showUntil` | no | Last day the item is shown, `YYYY-MM-DD` in America/New_York. It disappears the next day, within an hour of midnight, with no redeploy. Leave it out to keep the item forever |
 | `pinned` | no | `true` puts it at the front, after upcoming events and ahead of featured repos (pinned items keep their order in the file) |
 | `topics` | no | Chips under the description |
