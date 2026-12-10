@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "avd-ops",
+    "title": "avd-ops",
+    "badge": "Featured",
+    "description": "The front door for the AVD repos: the overview, one page for each public repo, and the onboarding and user docs for all of them. Each repo stays the source of truth for itself; avd-ops explains how they fit together and links to them.",
+    "url": "https://avd-ops.dev/",
+    "linkLabel": "Site",
+    "repo": "https://github.com/avd-ops/avd-ops",
+    "date": "2026-12-10",
+    "pinned": true
+  }
+]

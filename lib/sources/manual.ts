@@ -19,6 +19,8 @@ export function parseEntry(raw: unknown, index: number): ProjectItem {
   const date = r.need("date");
   if (Number.isNaN(Date.parse(date))) r.fail(`"date" must be a date like 2026-11-04`);
   const seedId = r.need("id");
+  const repo = r.str("repo");
+  if (repo !== null && !/^https:\/\//.test(repo)) r.fail(`"repo" must start with https://`);
 
   return {
     id: `manual:${seedId}`,
@@ -26,7 +28,7 @@ export function parseEntry(raw: unknown, index: number): ProjectItem {
     description: r.str("description"),
     href: url,
     artHref: url,
-    links: [{ label: `${r.str("linkLabel") ?? "Visit"} ↗`, href: url }],
+    links: [...(repo ? [{ label: "Code", href: repo }] : []), { label: `${r.str("linkLabel") ?? "Visit"} ↗`, href: url }],
     seed: r.str("seed") ?? seedId,
     color: r.str("color"),
     image: r.str("image"),
