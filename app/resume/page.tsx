@@ -3,7 +3,6 @@ import { resume } from "@/lib/resume";
 import { SITE } from "@/lib/site";
 import SiteHeader from "../site-header";
 import SiteFooter from "../site-footer";
-import SpeakCta from "../speak-cta";
 import PrintButton from "./print-button";
 
 const title = `Resume — ${resume.name}`;
@@ -69,7 +68,6 @@ export default function Resume() {
         </ul>
       </section>
 
-      <SpeakCta />
       <SiteFooter />
     </main>
   );

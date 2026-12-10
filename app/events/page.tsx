@@ -6,7 +6,6 @@ import { SITE } from "@/lib/site";
 import SiteHeader from "../site-header";
 import SiteFooter from "../site-footer";
 import EventArt from "./event-art";
-import SpeakCta from "../speak-cta";
 import { EventFacts, EventRow, EventTitle, LinkRow, RolePill } from "./event-parts";
 
 const title = `Events — ${SITE.name}`;
@@ -107,8 +106,6 @@ export default function Events() {
           <Schedule events={later} />
         </section>
       )}
-
-      <SpeakCta />
 
       {archive.length > 0 && (
         <nav className="years" aria-label="Past years">
