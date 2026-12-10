@@ -8,7 +8,6 @@ import SiteHeader from "../../site-header";
 import SiteFooter from "../../site-footer";
 import EventArt from "../event-art";
 import { pick } from "prignano-theme/art/index.js";
-import SpeakCta from "../../speak-cta";
 import { EventFacts, EventTitle, LinkGroups, RolePill, statusLabel } from "../event-parts";
 
 // A past year's events as a scrapbook: one card per event with links out to
@@ -100,8 +99,6 @@ export default async function YearArchive({ params }: Params) {
           );
         })}
       </ol>
-
-      <SpeakCta />
 
       <p className="back">
         <a href="/events">← This year&apos;s events</a>

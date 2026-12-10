@@ -35,7 +35,7 @@ export default function FeaturedBox({ featured, item }: { featured: Featured; it
         {countdown && <Countdown to={countdown.to} label={countdown.label} date={date} />}
         <div className="spotlight-actions">
           {featured.cta && (
-            <a className="speak-button spotlight-cta" href={featured.cta.href}>
+            <a className="pill-button spotlight-cta" href={featured.cta.href}>
               {featured.cta.label} <span aria-hidden>→</span>
             </a>
           )}
