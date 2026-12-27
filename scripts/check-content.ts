@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { loadEvents } from "../lib/events.ts";
 import { parseFeatured } from "../lib/featured.ts";
+import { parseResearch } from "../lib/research.ts";
 
 const problems: string[] = [];
 const dir = "content/events";
@@ -49,8 +50,20 @@ try {
   problems.push(e instanceof SyntaxError ? `content/featured.json: not valid JSON (${e.message})` : (e as Error).message);
 }
 
+let researchTracks = 0;
+let researchNotes = 0;
+try {
+  const research = parseResearch(JSON.parse(readFileSync("content/research.json", "utf8")));
+  researchTracks = research.programs.reduce((sum, p) => sum + p.tracks.length, 0);
+  researchNotes = research.notes.length;
+} catch (e) {
+  problems.push(e instanceof SyntaxError ? `content/research.json: not valid JSON (${e.message})` : (e as Error).message);
+}
+
 if (problems.length > 0) {
   console.error(`Content check failed:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`Content OK: ${count} event(s) in ${Object.keys(files).length} year file(s).`);
+console.log(
+  `Content OK: ${count} event(s) in ${Object.keys(files).length} year file(s), ${researchTracks} research track(s), ${researchNotes} practitioner note(s).`,
+);

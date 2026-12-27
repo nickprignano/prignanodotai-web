@@ -1,0 +1,143 @@
+{
+  "intro": "An index of the independent AI and virtual-desktop research I am working on in public. The full thesis, specs, status tracker, and research blog live on avd-ops.dev so nothing is duplicated here.",
+  "disclosure": "This is personal, independent work built with AI coding and drafting assistance under my direction and review, with no institutional affiliation or advisor. It is not affiliated with, endorsed by, or supported by my employer, Liquidware, ServiceNow, or Microsoft.",
+  "programs": [
+    {
+      "id": "avd-ops",
+      "title": "avd-ops",
+      "subtitle": "Independent research program for measured, traceable, and governed Azure Virtual Desktop operations.",
+      "summary": "Tests three layered theses in order: a foundation for deploying and measuring an estate on one scale (T1), a versioned map of pinned upstream references (T2), and an upper intelligence layer bounded by a testable human-oversight rubric (T3) that stays parked until foundation runs complete. The thesis draft is timestamped in git (locked 2026-12-10, one scope amendment logged 2026-12-21).",
+      "links": [
+        { "label": "avd-ops.dev", "href": "https://avd-ops.dev/" },
+        { "label": "Thesis (git-timestamped)", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/thesis/thesis.md" },
+        { "label": "Research design", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/thesis/research-design.md" },
+        { "label": "Research tracker", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/research/tracker.md" },
+        { "label": "avd-ops research blog", "href": "https://avd-ops.dev/blog/index.html" },
+        { "label": "Background essay", "href": "https://blog.prignano.ai/posts/becoming-an-avd-scholar/" }
+      ],
+      "tracks": [
+        {
+          "id": "governed-autonomy",
+          "title": "Governed autonomy and human-in-the-loop oversight (T1-T3)",
+          "artifact": "spec",
+          "artifactNote": "git-timestamped thesis (1 amendment); T3 parked; offline containment templates built",
+          "evidence": "none",
+          "summary": "Studies whether an Azure Virtual Desktop estate can be measured against a single desired-state definition while a deterministic, testable rubric decides which agent actions require human approval. Combines a 7-factor L0-L3 oversight rubric (promotion after 10 consecutive verified runs, instant demotion on one failure, planned 2+ human inter-rater target of Cohen's kappa >= 0.75), one-way foundation-vs-intelligence layering, computer-use agent (CUA) trust boundaries, and zero-LLM deterministic L1 single-host containment with 15-minute auto-revert.",
+          "links": [
+            { "label": "avd-current-state (T1 collector)", "href": "https://github.com/avd-ops/avd-current-state" },
+            { "label": "AOF containment spec", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/aof-defensible-architecture-spec.md" },
+            { "label": "CUA executor spec", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/cua-executor-spec.md" },
+            { "label": "avd-swarm (parked)", "href": "https://github.com/avd-ops/avd-swarm" },
+            { "label": "avd-remediate (parked)", "href": "https://github.com/avd-ops/avd-remediate" }
+          ]
+        },
+        {
+          "id": "deterministic-verification",
+          "title": "Deterministic verification of AI outputs",
+          "artifact": "spec",
+          "artifactNote": "LLM self-red-teamed; not yet implemented",
+          "evidence": "none",
+          "summary": "Maps formal-verification equivalents for non-code AI outputs and the autoformalization gap, and specifies an offline cite-and-render pipeline against hash-pinned references in avd-assess. Agents emit typed IDs while pure-stdlib code checks bundle hashes, cloud scope, freshness, and override observations and renders canonical pinned text verbatim (labeled citation_verified, explicitly distinct from unrestricted semantic entailment).",
+          "links": [
+            { "label": "SOT claim verification spec", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/sot-claim-verification-spec.md" },
+            { "label": "Machine-checked code notes", "href": "https://github.com/nickprignano/ai-brain/blob/main/docs/knowledge/agents/machine-checked-code.md" },
+            { "label": "avd-assess", "href": "https://github.com/avd-ops/avd-assess" }
+          ]
+        },
+        {
+          "id": "empirical-benchmarking",
+          "title": "Empirical benchmarking and synthetic workload evaluation",
+          "artifact": "built",
+          "artifactNote": "v2 Phase 2 harness; CUA workloads parked",
+          "evidence": "pilot (n=1)",
+          "summary": "Open Tier 1 synthetic and control-plane benchmark harness (avd-benchmark) and C25 corpus protocol for Azure Virtual Desktop, using run-level statistics (Welch's t, bootstrap confidence intervals on medians, Hedges' g, Cliff's delta) and explicit override observations. External computer-use workload execution is currently deferred.",
+          "links": [
+            { "label": "avd-benchmark", "href": "https://github.com/avd-ops/avd-benchmark" },
+            { "label": "avd-assess (C25 corpus)", "href": "https://github.com/avd-ops/avd-assess" }
+          ]
+        }
+      ]
+    }
+  ],
+  "notesIntro": "Engineering references and daily tooling, not research claims.",
+  "notes": [
+    {
+      "id": "enterprise-agent-architecture",
+      "title": "Enterprise AI agent architecture",
+      "artifact": "reference",
+      "evidence": "no evaluation",
+      "summary": "An 11-layer \"contractor with a badge\" mental model separating stateless loops, untrusted inputs, pinned tools, disposable CUA desktops, out-of-band approvals, and kill switches, paired with a hands-on AI gateway walkthrough.",
+      "links": [
+        { "label": "Enterprise agent mental model", "href": "https://github.com/nickprignano/ai-brain/blob/main/docs/knowledge/agents/enterprise-agent-mental-model.md" },
+        { "label": "AI gateway walkthrough", "href": "https://github.com/nickprignano/ai-brain/blob/main/docs/knowledge/privacy-and-safety/ai-gateway-walkthrough.md" }
+      ]
+    },
+    {
+      "id": "staff-ai-controls",
+      "title": "Controls for staff AI use in AVD",
+      "artifact": "plan",
+      "evidence": "no evaluation",
+      "summary": "A reference design for governing staff AI use on pooled virtual desktops with endpoint and browser controls rather than TLS-MITM inspection.",
+      "links": [
+        { "label": "Staff AI controls design", "href": "https://github.com/avd-ops/avd-ops/blob/main/docs/knowledge/concepts/secure-staff-ai-use-avd.md" }
+      ]
+    },
+    {
+      "id": "agent-ready-kb",
+      "title": "Agent-ready Markdown knowledge bases",
+      "artifact": "in use",
+      "evidence": "no evaluation",
+      "summary": "Lean plain-Markdown notes indexed locally with tobi/qmd and hash-pinned routing manifests, adopted after retiring a custom knowledge-base framework.",
+      "links": [
+        { "label": "ai-brain", "href": "https://github.com/nickprignano/ai-brain" },
+        { "label": "avd-second-brain (parked)", "href": "https://github.com/avd-ops/avd-second-brain" }
+      ]
+    }
+  ],
+  "methods": {
+    "statusLegend": {
+      "artifact": [
+        { "label": "idea", "meaning": "A question or short note only." },
+        { "label": "spec", "meaning": "A written design, not yet built." },
+        { "label": "parked", "meaning": "Deliberately deferred behind a stated gate." },
+        { "label": "built", "meaning": "Code or templates exist and run offline." },
+        { "label": "deployed", "meaning": "Running in a real environment." },
+        { "label": "reference / plan / in use", "meaning": "Practitioner notes and tooling, not research claims." }
+      ],
+      "evidence": [
+        { "label": "none", "meaning": "No measured runs or inter-rater data yet." },
+        { "label": "pilot (n=1)", "meaning": "One recorded pilot run, not yet repeated." },
+        { "label": "measured", "meaning": "Repeated runs in one environment." },
+        { "label": "replicated", "meaning": "Repeated in an independent environment or by another person." },
+        { "label": "no evaluation", "meaning": "Not under a formal evaluation protocol." }
+      ]
+    },
+    "notes": [
+      {
+        "title": "AI-assisted drafting and authorship",
+        "body": "Code, specs, and the thesis draft were developed with AI coding assistants under my direction and review. Long-form scholarly posts under avd-ops/docs/research/ follow an own-draft commit before any optional ai-edit commit; none have been published yet."
+      },
+      {
+        "title": "Self-review is not peer review",
+        "body": "Specs described as red-teamed underwent multi-model LLM self-reviews, not independent human peer review. The thesis is timestamped in git (locked 2026-12-10, one scope amendment logged 2026-12-21), not third-party pre-registered."
+      },
+      {
+        "title": "Repo consolidation",
+        "body": "Earlier standalone avd-ops control-plane repositories were archived after being consolidated into fewer active repos so the program could focus on measurement and benchmarking first."
+      }
+    ],
+    "relatedWork": [
+      { "label": "Design Science Research", "attribution": "Hevner, March, Park, and Ram (2004)" },
+      { "label": "The Vision of Autonomic Computing", "attribution": "Kephart and Chess (2003)" },
+      { "label": "Types and Levels of Human Interaction with Automation", "attribution": "Parasuraman, Sheridan, and Wickens (2000)" },
+      { "label": "Time-Based Security (P > D + R)", "attribution": "Winn Schwartau" },
+      { "label": "Formal verification and differential testing", "attribution": "Lean 4 and AWS Cedar literature" },
+      { "label": "Local hybrid search (BM25 + vectors)", "attribution": "tobi/qmd" }
+    ],
+    "replication": {
+      "body": "If you run Azure Virtual Desktop and want to try replicating the setup, co-score the oversight rubric, or challenge the specs, I would welcome the critique.",
+      "linkLabel": "Get in touch about replication or review",
+      "href": "/contact?topic=project"
+    }
+  }
+}
